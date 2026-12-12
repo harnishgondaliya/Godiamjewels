@@ -1,0 +1,14 @@
+{
+  "$comment": "Google Drive source for the automatic product sync. TEST folder for now; swap these IDs for Godiam's real shared folder later.",
+  "mode": "test",
+  "driveFolderId": "1AWQK7S-svj7q2QmpgF3o4aw-qURtlt8p",
+  "productSheetId": "1Vfxi7YQ-IXAPG93Ieql7GsK81Au5KJSQhBT8LMHrmDY",
+  "photoNaming": "STYLE_metal_view.jpg  e.g. GRG2001_yellow_1.jpg (metals: yellow, white, rose, silver)",
+  "categoryFolders": {
+    "Rings": "rings", "Engagement Rings": "engagement", "Stackable Rings": "stackable",
+    "Initial Rings": "initials", "Fancy Rings": "fancy", "Mens Rings": "mens",
+    "Pendants": "pendants", "Tanmaniya": "tanmaniya", "Necklaces": "necklaces",
+    "Earrings": "earrings", "Bracelets": "bracelets", "Chain Bracelets": "chainbracelets",
+    "Combo Sets": "combo", "Everyday": "everyday"
+  }
+}
