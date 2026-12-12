@@ -26,9 +26,9 @@ function shell(site, a, { title, desc, path, body, jsonld }) {
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}">
 ${index ? '' : '<meta name="robots" content="noindex">'}${base ? `<link rel="canonical" href="${esc(base + path)}">` : ''}
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">${a.ogImage && base ? `<meta property="og:image" content="${esc(base + a.ogImage)}">` : ''}
-<link rel="preload" href="${a.font}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${a.css}">
+${a.favicons || ''}<link rel="preload" href="${a.font}" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="${a.css}">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify(jsonld).replace(/</g, '\\u003c')}</script>` : ''}</head>
-<body><header class="top"><a class="brand" href="/"><span class="logo" aria-hidden="true">${esc(site.brand.logoText || 'LOGO')}</span><span class="bn">${esc(site.brand.name)}</span></a>
+<body><header class="top"><a class="brand" href="/" aria-label="${esc(site.brand.name)} home">${a.logoHtml || `<span class="bn">${esc(site.brand.name)}</span>`}</a>
 <a class="cta" href="/">Full catalog</a></header>
 <nav class="cats" aria-label="Collections">${nav}</nav>
 <main>${body}</main>

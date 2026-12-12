@@ -77,6 +77,20 @@ const PRODUCTS = buildProducts(DOBJ, site);
 mkdirSync(join(ROOT, 'generated'), { recursive: true });
 writeFileSync(join(ROOT, 'generated/products.json'), JSON.stringify(PRODUCTS, null, 1) + '\n');
 
+// ---- brand files (logo, favicons) from tenants/<store>/brand/, content-hashed ----
+const BRAND = {};
+for (const [k, f] of Object.entries(site.brand.logo || {})) {
+  if (k.startsWith('$') || !f) continue;
+  const fp = join(tdir, 'brand', f);
+  if (!existsSync(fp)) throw new Error(`brand file missing: ${fp}`);
+  const [b, ext] = [f.replace(/\.[^.]+$/, ''), f.split('.').pop()];
+  BRAND[k] = emit('assets', 'brand-' + b, ext, readFileSync(fp));
+}
+const logoHtml = BRAND.wordmark
+  ? `<span class="logo">${BRAND.icon ? `<img class="lg-icon" src="${BRAND.icon}" alt="" width="64" height="48">` : ''}<img class="lg-word" src="${BRAND.wordmark}" alt="${esc(site.brand.name)}" width="160" height="50"></span>`
+  : esc(site.brand.name);
+const favicons = (BRAND.favicon ? `<link rel="icon" type="image/png" sizes="32x32" href="${BRAND.favicon}">` : '') + (BRAND.appleTouch ? `<link rel="apple-touch-icon" href="${BRAND.appleTouch}">` : '');
+
 // ---- fonts (self-hosted woff2; no third-party requests) ----
 const FONT_FILES = {
   'Bodoni Moda': { pkg: 'bodoni-moda', weights: [500, 600] },
@@ -158,11 +172,11 @@ const [catCss, catJs, admCss, admJs, nfCss, nfJs, pdCss] = await Promise.all([
   js('src/notfound/notfound.ts', 'notfound', { __SITE__: { notFound: site.notFound || null } }),
   css('src/product/product.css', 'product'),
 ]);
-const pagesOut = writePages(PUB, site, PRODUCTS, { css: pdCss, font: fontUrls.display || '' });
+const pagesOut = writePages(PUB, site, PRODUCTS, { css: pdCss, font: fontUrls.display || '', logoHtml, favicons });
 console.log(`pages: ${pagesOut.products} products, ${pagesOut.collections} collections, search indexing ${pagesOut.indexed ? 'ON' : 'off'}`);
-writeFileSync(join(PUB, 'index.html'), page('src/catalog/index.html', { css: catCss, js: catJs, 'font.display': fontUrls.display || '', currencyButtons, seriesButtons }));
-writeFileSync(join(PUB, 'admin.html'), page('src/admin/index.html', { css: admCss, js: admJs }));
-writeFileSync(join(PUB, '404.html'), page('src/notfound/index.html', { css: nfCss, js: nfJs, 'font.display': fontUrls.display || '' }));
+writeFileSync(join(PUB, 'index.html'), page('src/catalog/index.html', { css: catCss, js: catJs, 'font.display': fontUrls.display || '', currencyButtons, seriesButtons, logoHtml, favicons }));
+writeFileSync(join(PUB, 'admin.html'), page('src/admin/index.html', { css: admCss, js: admJs, favicons }));
+writeFileSync(join(PUB, '404.html'), page('src/notfound/index.html', { css: nfCss, js: nfJs, 'font.display': fontUrls.display || '', favicons }));
 
 // ---- security + caching headers for the static files (served without running the Worker) ----
 const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self'", "style-src-attr 'unsafe-inline'", "img-src 'self' data: blob:",

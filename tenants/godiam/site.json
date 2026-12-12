@@ -1,13 +1,19 @@
 {
-  "$comment": "Godiam store settings. Name and logo are PLACEHOLDERS until the new domain and brand are ready.",
+  "$comment": "GoDiam store settings.",
   "id": "godiam",
   "brand": {
-    "name": "Store Name",
-    "title": "Store Name | Fine Jewelry Catalog",
+    "name": "GoDiam",
+    "title": "GoDiam | Premium Jewelry",
     "lede": "Rings, engagement rings, earrings, pendants, necklaces and bracelets. Choose a collection, filter or switch by metal, and open any piece for its views, sizes and weights.",
-    "copyright": "© 2026 Store Name. All designs, photographs and text are protected; copying or reuse without written permission is prohibited.",
+    "copyright": "© 2026 GoDiam. All designs, photographs and text are protected; copying or reuse without written permission is prohibited.",
     "portalName": "Sales portal",
-    "logoText": "LOGO"
+    "logo": {
+      "$comment": "Files in tenants/godiam/brand/. icon = white diamond mark for the dark header; wordmark = the GO·DIAM box.",
+      "icon": "icon-white.png",
+      "wordmark": "wordmark.webp",
+      "favicon": "favicon-32.png",
+      "appleTouch": "apple-touch-icon.png"
+    }
   },
   "theme": {
     "fonts": {

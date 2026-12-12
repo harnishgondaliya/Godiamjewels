@@ -189,3 +189,6 @@ dt{color:var(--soft)}dd{margin:0}
 header.band h1{letter-spacing:.04em}
 .bar{border-bottom-color:color-mix(in srgb,var(--rule),var(--accent) calc(var(--art,0) * 55%))}
 .card:hover .plate,.card:focus-visible .plate{box-shadow:0 0 0 1px color-mix(in srgb,var(--rule),var(--accent) calc(var(--art,0) * 100%))}
+
+/* brand logo */
+.brandmark{margin:0 0 14px;line-height:0}.logo{display:inline-flex;align-items:center;gap:clamp(10px,1.6vw,18px)}.lg-icon{height:clamp(40px,5.5vw,64px);width:auto}.lg-word{height:clamp(36px,5vw,58px);width:auto;border-radius:2px}
