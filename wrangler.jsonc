@@ -9,6 +9,9 @@
   "assets": { "directory": "public", "binding": "ASSETS", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" },
   "observability": { "enabled": true },
   "durable_objects": { "bindings": [{ "name": "PRICES", "class_name": "Prices" }] },
+  // Product database. Created automatically on the first deploy (Wrangler resource provisioning);
+  // schema and the initial product load are in migrations/ (`wrangler d1 migrations apply godiamjewels --remote`).
+  "d1_databases": [{ "binding": "DB", "database_name": "godiamjewels", "migrations_dir": "migrations" }],
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Prices"] }],
   "previews": {
     "durable_objects": { "bindings": [{ "name": "PRICES", "class_name": "Prices" }] }

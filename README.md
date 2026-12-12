@@ -20,6 +20,15 @@ Static files (pages, images, data) are served straight from Cloudflare's CDN wit
 
 `scripts/products.mjs` merges the catalog's data files into one product list (`generated/products.json`): style number, collection, metals, options, photos per metal, gold weight per karat, silver, stones. `scripts/pages.mjs` turns that list into a page per product (`/p/<id>/`), a page per collection (`/c/<id>/`), `robots.txt` and, once a domain is set, `sitemap.xml`. These pages use no JavaScript (the metal switch is plain HTML and CSS), so they load fast and search engines can read them. Search indexing stays off until `seo.domain` and `seo.indexing` are set in the store's `site.json`.
 
+## Product database (Cloudflare D1)
+
+The `DB` binding is a D1 database named `godiamjewels`. Wrangler creates it on the first deploy, and the Cloudflare deploy command then applies `migrations/` (`npx wrangler deploy && npx wrangler d1 migrations apply godiamjewels --remote`).
+
+- `migrations/0001_catalog_schema.sql`: `products` (public fields), `product_specs` (private weights and stones), `setting_rules` and `stones` (for the ring builder), `sync_runs`.
+- `migrations/0002_seed_products.sql`: the one-time load of the catalog's 2,189 products (`npm run db:seed-sql` regenerates it from `generated/products.json`). After that, products change through the Google Drive sync and the portal.
+- Public: `GET /api/catalog?category=<id>&page=<n>` and `GET /api/catalog/<id>` return photos, metals and options only.
+- Staff (signed in to the portal): `GET /api/admin/catalog` (counts and sync history) and `GET /api/admin/catalog/<id>` (with weights and stones).
+
 ## Security
 
 - **Strict Content Security Policy:** only the site's own scripts, styles, fonts and images can load; no inline scripts, no `eval`, and the site cannot be framed (clickjacking).

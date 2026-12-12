@@ -27,6 +27,7 @@ import SITE from './site.generated.json';
 interface Env {
   ASSETS: Fetcher;
   PRICES: DurableObjectNamespace<Prices>;
+  DB?: D1Database;                                                   // product database (D1)
   ADMIN_PASSWORD?: string;
   EMAIL?: { send(msg: unknown): Promise<unknown> };
   RESEND_API_KEY?: string;
@@ -396,6 +397,27 @@ async function api(req: Request, env: Env, ctx: ExecutionContext, url: URL): Pro
     const country = /^[A-Z]{2}$/.test(test) ? test : ((req as any).cf?.country as string | undefined) || null;
     return json({ ...(await stub.publicView()), country, currency: currencyFor(country) });
   }
+  // ----- product database: public fields only (never weights, stones or costs) -----
+  if (path === '/api/catalog' && method === 'GET') {
+    if (!env.DB) return json({ error: 'The product database is not connected yet.' }, 503);
+    const cat = url.searchParams.get('category') || '';
+    if (cat && !/^[a-z0-9-]{1,40}$/.test(cat)) return json({ error: 'Unknown collection.' }, 400);
+    const page = Math.max(1, Math.min(500, parseInt(url.searchParams.get('page') || '1', 10) || 1)), size = 60;
+    const where = cat ? "WHERE status = 'active' AND category = ?1" : "WHERE status = 'active'";
+    const binds = cat ? [cat] : [];
+    const [rows, total] = await Promise.all([
+      env.DB.prepare(`SELECT id, style, name, category, metals, options, media, video FROM products ${where} ORDER BY sort LIMIT ${size} OFFSET ${(page - 1) * size}`).bind(...binds).all(),
+      env.DB.prepare(`SELECT COUNT(*) AS n FROM products ${where}`).bind(...binds).first<{ n: number }>(),
+    ]);
+    return json({ items: rows.results.map(publicProduct), page, pageSize: size, total: total?.n || 0 }, 200, { 'cache-control': 'public, max-age=300' });
+  }
+  if (path.startsWith('/api/catalog/') && method === 'GET') {
+    if (!env.DB) return json({ error: 'The product database is not connected yet.' }, 503);
+    const id = decodeURIComponent(path.slice('/api/catalog/'.length));
+    if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) return json({ error: 'Unknown product.' }, 400);
+    const row = await env.DB.prepare("SELECT id, style, name, category, metals, options, media, video FROM products WHERE id = ?1 AND status = 'active'").bind(id).first();
+    return row ? json(publicProduct(row), 200, { 'cache-control': 'public, max-age=300' }) : json({ error: 'No such product.' }, 404);
+  }
   if (path === '/api/orders' && method === 'POST') {
     if (!F.cart) return json({ error: 'Not found' }, 404);
     if (!sameOrigin(req, url)) return json({ error: 'Forbidden' }, 403);
@@ -477,6 +499,24 @@ async function api(req: Request, env: Env, ctx: ExecutionContext, url: URL): Pro
   // ----- everything below needs a portal session -----
   if (!env.ADMIN_PASSWORD) return json({ error: 'The ADMIN_PASSWORD secret is not set on this Worker yet.' }, 503);
   if (!(await validSession(env, req))) return json({ error: 'Sign in first.' }, 401);
+  // ----- product database: staff view, specs included -----
+  if (path === '/api/admin/catalog' && method === 'GET') {
+    if (!env.DB) return json({ error: 'The product database is not connected yet.' }, 503);
+    const [cats, stones, runs] = await env.DB.batch([
+      env.DB.prepare('SELECT category, status, COUNT(*) AS n FROM products GROUP BY category, status ORDER BY category'),
+      env.DB.prepare('SELECT status, COUNT(*) AS n FROM stones GROUP BY status'),
+      env.DB.prepare('SELECT source, started_at, finished_at, added, updated, removed, note FROM sync_runs ORDER BY id DESC LIMIT 10'),
+    ]);
+    return json({ categories: cats.results, stones: stones.results, syncRuns: runs.results });
+  }
+  if (path.startsWith('/api/admin/catalog/') && method === 'GET') {
+    if (!env.DB) return json({ error: 'The product database is not connected yet.' }, 503);
+    const id = decodeURIComponent(path.slice('/api/admin/catalog/'.length));
+    if (!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)) return json({ error: 'Unknown product.' }, 400);
+    const row: any = await env.DB.prepare('SELECT p.*, s.weights, s.stones, s.notes FROM products p LEFT JOIN product_specs s ON s.product_id = p.id WHERE p.id = ?1').bind(id).first();
+    if (!row) return json({ error: 'No such product.' }, 404);
+    return json({ ...publicProduct(row), status: row.status, source: row.source, weights: parse(row.weights, {}), stones: parse(row.stones, []), notes: row.notes, updatedAt: row.updated_at });
+  }
   if (mutating && !sameOrigin(req, url)) return json({ error: 'Forbidden' }, 403);
 
   if (path === '/api/prices') {
@@ -545,4 +585,20 @@ async function api(req: Request, env: Env, ctx: ExecutionContext, url: URL): Pro
     }
   }
   return json({ error: 'Not found' }, 404);
+}
+
+// ----- product database helpers -----
+function parse<T>(s: unknown, fallback: T): T {
+  if (typeof s !== 'string') return fallback;
+  try { return JSON.parse(s) as T; } catch { return fallback; }
+}
+// What anyone may see about a product: never weights, stones, costs or notes.
+function publicProduct(r: any) {
+  return {
+    id: r.id, style: r.style, name: r.name, category: r.category,
+    metals: parse<string[]>(r.metals, []),
+    options: parse<{ label: string }[]>(r.options, []).map(o => o.label),
+    media: parse<Record<string, unknown>>(r.media, {}),
+    video: parse<Record<string, string>>(r.video, {}),
+  };
 }
