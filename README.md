@@ -16,6 +16,10 @@ Private and proprietary (`UNLICENSED`). Do not share the repository.
 
 Static files (pages, images, data) are served straight from Cloudflare's CDN with long-lived caching, and they do not use the Worker's daily request allowance. Asset file names carry a content hash, so browsers keep them for a year and still get new versions immediately.
 
+## Product pages and the clean product list
+
+`scripts/products.mjs` merges the catalog's data files into one product list (`generated/products.json`): style number, collection, metals, options, photos per metal, gold weight per karat, silver, stones. `scripts/pages.mjs` turns that list into a page per product (`/p/<id>/`), a page per collection (`/c/<id>/`), `robots.txt` and, once a domain is set, `sitemap.xml`. These pages use no JavaScript (the metal switch is plain HTML and CSS), so they load fast and search engines can read them. Search indexing stays off until `seo.domain` and `seo.indexing` are set in the store's `site.json`.
+
 ## Security
 
 - **Strict Content Security Policy:** only the site's own scripts, styles, fonts and images can load; no inline scripts, no `eval`, and the site cannot be framed (clickjacking).

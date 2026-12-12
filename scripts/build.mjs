@@ -17,6 +17,8 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as esbuild from 'esbuild';
 import JavaScriptObfuscator from 'javascript-obfuscator';
+import { buildProducts } from './products.mjs';
+import { writePages } from './pages.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const arg = process.argv.indexOf('--tenant');
@@ -69,6 +71,11 @@ for (const n of ['rings', 'more', 'more2', 'designer', 'photos', 'weights']) {
   DATA.products = emit('data', 'products', 'json', JSON.stringify(priced));
   console.log(`product price list: ${priced.length} priced pieces`);
 }
+
+// ---- one clean product list (source for product pages now; Drive sync and product database next) ----
+const PRODUCTS = buildProducts(DOBJ, site);
+mkdirSync(join(ROOT, 'generated'), { recursive: true });
+writeFileSync(join(ROOT, 'generated/products.json'), JSON.stringify(PRODUCTS, null, 1) + '\n');
 
 // ---- fonts (self-hosted woff2; no third-party requests) ----
 const FONT_FILES = {
@@ -142,14 +149,17 @@ const CUR = { USD: 'USD $', INR: 'INR ₹', GBP: 'GBP £', EUR: 'EUR €', AED: 
 const currencyButtons = site.features.currencies.map((c, i) => `<button type="button" data-cur="${esc(c)}" aria-pressed="${i === 0}">${esc(CUR[c] || c)}</button>`).join('');
 const seriesButtons = (site.catalog.ringSeries || []).map(([k, n]) => `<button type="button" data-s="${esc(k)}" aria-pressed="false">${esc(n)}</button>`).join('');
 
-const [catCss, catJs, admCss, admJs, nfCss, nfJs] = await Promise.all([
+const [catCss, catJs, admCss, admJs, nfCss, nfJs, pdCss] = await Promise.all([
   css('src/catalog/styles.css', 'catalog'),
   js('src/catalog/app.ts', 'catalog', { __SITE__: clientSite, __DATA__: DATA }),
   css('src/admin/admin.css', 'portal'),
   js('src/admin/admin.ts', 'portal', { __SITE__: clientSite, __DATA__: { products: DATA.products, weights: DATA.weights } }),
   css('src/notfound/notfound.css', 'notfound'),
   js('src/notfound/notfound.ts', 'notfound', { __SITE__: { notFound: site.notFound || null } }),
+  css('src/product/product.css', 'product'),
 ]);
+const pagesOut = writePages(PUB, site, PRODUCTS, { css: pdCss, font: fontUrls.display || '' });
+console.log(`pages: ${pagesOut.products} products, ${pagesOut.collections} collections, search indexing ${pagesOut.indexed ? 'ON' : 'off'}`);
 writeFileSync(join(PUB, 'index.html'), page('src/catalog/index.html', { css: catCss, js: catJs, 'font.display': fontUrls.display || '', currencyButtons, seriesButtons }));
 writeFileSync(join(PUB, 'admin.html'), page('src/admin/index.html', { css: admCss, js: admJs }));
 writeFileSync(join(PUB, '404.html'), page('src/notfound/index.html', { css: nfCss, js: nfJs, 'font.display': fontUrls.display || '' }));
@@ -166,6 +176,10 @@ writeFileSync(join(PUB, '_headers'), `/*
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+/p/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/c/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /admin*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store

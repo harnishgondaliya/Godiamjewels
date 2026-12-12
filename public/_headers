@@ -6,6 +6,10 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
   Cross-Origin-Opener-Policy: same-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
+/p/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+/c/*
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
 /admin*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
