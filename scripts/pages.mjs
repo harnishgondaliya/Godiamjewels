@@ -46,26 +46,21 @@ function productPage(site, a, p, related) {
   }${p.video?.[m] ? `<figure class="ph vid"><video src="${esc(p.video[m])}" controls muted loop playsinline preload="none" aria-label="360° view"></video></figure>` : ''}</div>`).join('');
   const swatches = metals.length > 1 ? `<div class="sw" role="group" aria-label="Metal">${metals.map(m => `<label for="m-${m}" class="s-${m}"><i></i>${esc(METAL[m])}</label>`).join('')}</div>`
     : metals[0] !== 'any' ? `<p class="one">${esc(METAL[metals[0]])}</p>` : '';
-  const w = p.weights || {};
-  const rows = KARAT.filter(([k]) => w[k]).map(([k, l]) => `<tr><th scope="row">${l}</th><td>${fmt(w[k])} g</td></tr>`).join('');
-  const stones = p.stones.map(s => `<tr><th scope="row">${esc(s.type)}</th><td>${fmt(s.ct, 3)} ct</td></tr>`).join('');
-  const opts = p.options.length ? `<p class="opts"><span>Available in</span>${p.options.map(o => `<b>${esc(o.label)}</b>`).join('')}</p>` : '';
   const rel = related.map(r => card(r)).join('');
-  const desc = `${p.name} (style ${p.style}) from the ${p.categoryLabel.toLowerCase()} collection${metals[0] !== 'any' ? `, in ${metals.filter(m => m !== 'any').map(m => METAL[m].toLowerCase()).join(', ')}` : ''}${p.stones[0] ? `, with ${fmt(p.stones[0].ct, 3)} ct of ${p.stones[0].type.toLowerCase()}s` : ''}.`;
+  const desc = `${p.name} (style ${p.style}) from the ${p.categoryLabel.toLowerCase()} collection${metals[0] !== 'any' ? `, in ${metals.filter(m => m !== 'any').map(m => METAL[m].toLowerCase()).join(', ')}` : ''}.`;
   const base = site.seo?.domain ? site.seo.domain.replace(/\/$/, '') : '';
   const jsonld = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, sku: p.style, category: p.categoryLabel, description: desc,
     brand: { '@type': 'Brand', name: site.brand.name },
     image: metals.map(m => (base || '') + p.media[m][0].src),
-    ...(w.gross ? { weight: { '@type': 'QuantitativeValue', value: w.gross, unitCode: 'GRM' } } : {}),
   };
   const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Catalog</a><span>/</span><a href="/c/${p.category}/">${esc(p.categoryLabel)}</a><span>/</span><span aria-current="page">${esc(p.style)}</span></nav>
 ${radios}<article class="pd"><div class="media">${galleries}</div>
 <div class="info"><p class="kicker">${esc(p.categoryLabel)}</p><h1>${esc(p.name)}</h1><p class="sku">Style ${esc(p.style)}</p>
-${swatches}${opts}
-<a class="buy" href="/#${encodeURIComponent(p.key)}">See price and request this piece</a>
+${swatches}
+<a class="buy" href="/#${encodeURIComponent(p.key)}">See price, weights and request this piece</a>
 <a class="ghost" href="/#customize">Customize this design</a>
-${rows || stones ? `<h2>Specifications${p.options.length ? ` <small>(${esc(p.options[0].label)})</small>` : ''}</h2><table class="spec">${stones}${rows}${w.gross ? `<tr><th scope="row">Gross weight</th><td>${fmt(w.gross)} g</td></tr>` : ''}</table><p class="fine">Weights are approximate and vary slightly with ring size and finishing.</p>` : ''}
+<p class="fine">Gold weights, stone details and prices are shown in the catalog.</p>
 </div></article>
 ${rel ? `<section class="rel"><h2>More ${esc(p.categoryLabel.toLowerCase())}</h2><div class="grid">${rel}</div></section>` : ''}`;
   return shell(site, { ...a, activeCat: p.category, ogImage: first.src }, { title: `${p.name} | ${site.brand.name}`, desc, path: `/p/${p.key}/`, body, jsonld });
@@ -73,7 +68,7 @@ ${rel ? `<section class="rel"><h2>More ${esc(p.categoryLabel.toLowerCase())}</h2
 
 function card(p) {
   const m = Object.keys(p.media)[0], x = p.media[m][0];
-  return `<a class="card" href="/p/${encodeURIComponent(p.key)}/"><span class="plate">${img(x, '', true, '')}</span><span class="code">${esc(p.style)}</span>${p.stones[0] ? `<span class="ct">${fmt(p.stones[0].ct, 2)} ct</span>` : ''}</a>`;
+  return `<a class="card" href="/p/${encodeURIComponent(p.key)}/"><span class="plate">${img(x, '', true, '')}</span><span class="code">${esc(p.style)}</span></a>`;
 }
 
 function categoryPage(site, a, id, label, items) {
@@ -81,7 +76,7 @@ function categoryPage(site, a, id, label, items) {
 <header class="ch"><h1>${esc(label)}</h1><p>${items.length} ${items.length === 1 ? 'design' : 'designs'}</p></header>
 <div class="grid">${items.map(card).join('')}</div>`;
   const first = items[0] && items[0].media[Object.keys(items[0].media)[0]][0].src;
-  return shell(site, { ...a, activeCat: id, ogImage: first }, { title: `${label} | ${site.brand.name}`, desc: `${items.length} ${label.toLowerCase()} designs from ${site.brand.name}: views by metal, stone and gold weights.`, path: `/c/${id}/`, body });
+  return shell(site, { ...a, activeCat: id, ogImage: first }, { title: `${label} | ${site.brand.name}`, desc: `${items.length} ${label.toLowerCase()} designs from ${site.brand.name}.`, path: `/c/${id}/`, body });
 }
 
 export function writePages(PUB, site, products, assets) {
