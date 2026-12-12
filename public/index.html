@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Store Name | Fine Jewelry Catalog</title>
+<meta name="description" content="Rings, engagement rings, earrings, pendants, necklaces and bracelets. Choose a collection, filter or switch by metal, and open any piece for its views, sizes and weights.">
+<link rel="preload" href="/assets/fonts/bodoni-moda-500.ec5b785abb.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/catalog.a0126101a9.css">
+<script defer src="/assets/catalog.bd6f1a8399.js"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>Store Name</h1>
+<p class="lede" id="lede">Rings, engagement rings, earrings, pendants, necklaces and bracelets. Choose a collection, filter or switch by metal, and open any piece for its views, sizes and weights.</p>
+<p class="rates" id="rates" hidden></p>
+<div class="herocta" id="czHero" hidden><button type="button" class="cta czbtn" id="czOpen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="czLabel"></span></button><span class="czintro" id="czIntro"></span></div>
+<div class="catrow"><button type="button" class="catarrow l" id="catl" aria-label="Scroll categories left" hidden><span aria-hidden="true">‹</span></button><div class="cats" role="tablist" aria-label="Category" id="cats"></div><button type="button" class="catarrow r" id="catr" aria-label="Scroll categories right" hidden><span aria-hidden="true">›</span></button></div>
+</div></header>
+<div class="bar band"><div class="wrap">
+<div class="metals" id="metals" role="group" aria-label="Metal"></div>
+<div class="seg" id="series" role="group" aria-label="Series">
+<button type="button" data-s="all" aria-pressed="true">All</button>
+<button type="button" data-s="CR" aria-pressed="false">CR series</button><button type="button" data-s="NV" aria-pressed="false">NV-RG series</button>
+</div>
+<div class="seg" id="curr" role="group" aria-label="Currency" hidden><button type="button" data-cur="USD" aria-pressed="true">USD $</button><button type="button" data-cur="INR" aria-pressed="false">INR ₹</button><button type="button" data-cur="GBP" aria-pressed="false">GBP £</button></div>
+<div class="find"><input id="q" type="search" placeholder="Style number" aria-label="Search by style number" autocomplete="off"><span class="count" id="count"></span></div>
+</div></div>
+<main class="band"><div class="wrap">
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>Nothing matches that style number or metal.</p>
+</div></main>
+<footer class="band"><div class="wrap"><p>© 2026 Store Name. All designs, photographs and text are protected; copying or reuse without written permission is prohibited.</p></div></footer>
+<section class="view" id="view" aria-modal="true" role="dialog" aria-labelledby="vcode">
+<div class="vtop band"><h2 id="vcode"></h2><button class="icon" id="prev" type="button" aria-label="Previous piece">‹</button><button class="icon" id="next" type="button" aria-label="Next piece">›</button><button class="icon" id="close" type="button" aria-label="Close">×</button></div>
+<div class="vbody band">
+<div><div class="stage" id="stage"></div><div class="thumbs" id="thumbs"></div></div>
+<div class="side">
+<h3 id="vlabel">Style number</h3>
+<p class="big" id="vbig"></p>
+<p id="vline"></p>
+<h3 id="vmh">Metal</h3>
+<div class="metals" id="vmetals" role="group" aria-label="Metal for this piece"></div>
+<h3 id="voh" hidden>Size and variant</h3>
+<div class="opts" id="vopts" role="group" aria-label="Size and variant" hidden></div>
+<dl id="vdl"></dl>
+<div id="vwt"></div>
+<div id="vbuy"></div>
+<div class="nav"><button type="button" id="prev2">Previous</button><button type="button" id="next2">Next</button></div>
+</div>
+</div>
+</section>
+<button type="button" class="cartbtn" id="cartBtn" aria-label="Open cart" hidden>Cart <b id="cartN">0</b></button>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="drawer" id="cart" hidden><div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="cartH">
+<div class="dtop"><h2 id="cartH">Your cart</h2><button class="icon" id="cartX" type="button" aria-label="Close cart">×</button></div>
+<div class="dbody" id="cartBody"></div></div></div>
+<div class="drawer" id="cz" hidden><div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="czH">
+<div class="dtop"><h2 id="czH">Customize your design</h2><button class="icon" id="czX" type="button" aria-label="Close">×</button></div>
+<div class="dbody" id="czBody"></div></div></div>
+</body>
+</html>

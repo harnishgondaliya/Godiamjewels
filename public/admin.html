@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sales portal · Store Name | Fine Jewelry Catalog</title>
+<link rel="stylesheet" href="/assets/portal.612fcdbce2.css">
+<script defer src="/assets/portal.355d9f11be.js"></script>
+</head>
+<body>
+<div class="wrap">
+<p class="small"><a href="/">← Back to the catalog</a></p>
+<h1>Sales portal</h1>
+<p class="lede">Only for you: customers never see this page. <b>Orders</b> lists the order requests from the catalog's cart and the design requests from Customize, with their photos and files. <b>Team emails</b> lists who gets each new order by email. <b>Prices</b> starts from today's live gold and silver spot price plus a dealer premium, which gives the market price to buy 24K gold. Every other karat is worked out from that. Type your own price for any metal to use it instead. <b>Product prices</b> lets you set your own price for any single piece.</p>
+<div class="card" id="lock"><label class="small" for="pw">Admin password</label>
+<div class="row" style="margin-top:6px"><div class="grow pwwrap"><input id="pw" type="password" autocomplete="current-password" spellcheck="false" autocapitalize="off"><button type="button" class="pweye" id="pwEye" aria-label="Show password" aria-pressed="false" title="Show password"><svg class="i-show" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><svg class="i-hide" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.6 0 3-.4 4.3-1M9.9 9.9a3 3 0 0 0 4.2 4.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div><button type="button" class="btn primary" id="unlock">Sign in</button></div>
+<p class="status" id="lockStatus" role="status"></p></div>
+<div id="main" hidden>
+<p class="small" style="text-align:right;margin:0"><button type="button" class="btn small" id="signout">Sign out</button></p>
+<div class="card pswitch" id="pswitchCard" hidden><div class="pswitch-text"><b id="pswitchLabel">Prices on the catalog</b><span class="small" id="pswitchNote"></span></div><button type="button" class="switch" id="pswitch" role="switch" aria-checked="true" aria-labelledby="pswitchLabel"><span class="knob" aria-hidden="true"></span><span class="switch-on" aria-hidden="true">On</span><span class="switch-off" aria-hidden="true">Off</span></button></div>
+<p class="status" id="pswitchStatus" role="status" hidden></p>
+<div class="tabs seg" id="tabs" role="group" aria-label="Section"><button type="button" data-t="orders" aria-pressed="true">Orders<span class="badge" id="newN" hidden></span></button><button type="button" data-t="prices" aria-pressed="false">Prices</button><button type="button" data-t="products" aria-pressed="false">Product prices</button><button type="button" data-t="team" aria-pressed="false">Team emails</button></div>
+<div id="ordersView">
+<div class="filters"><div class="seg" id="ofilter" role="group" aria-label="Show"><button type="button" data-s="open" aria-pressed="true">Open</button><button type="button" data-s="new" aria-pressed="false">New</button><button type="button" data-s="contacted" aria-pressed="false">Contacted</button><button type="button" data-s="completed" aria-pressed="false">Completed</button><button type="button" data-s="cancelled" aria-pressed="false">Cancelled</button><button type="button" data-s="all" aria-pressed="false">All</button></div><button type="button" class="btn small" id="oreload">Refresh</button></div>
+<p class="small">Order requests from the catalog's cart and Customize design requests (marked Custom design; click a file to open it). No payment is taken: call or message the customer to confirm the order, sizes and any customization. Prices shown are the estimates the customer saw.</p>
+<div id="olist"></div>
+</div>
+<div id="productsView" hidden>
+<p class="small">Set your own price for any piece, per karat. Leave a box blank to use the automatic price (metal weight × today's rate, plus $30 on pieces under $30). Your price is in US dollars, is used exactly as typed, and is converted for visitors browsing in rupees or pounds.</p>
+<div class="row" style="margin-top:10px"><div class="grow"><input id="psearch" type="text" autocomplete="off" spellcheck="false" placeholder="Search a style number, e.g. GRG2001, LR-14, Necklace 3"></div></div>
+<p class="small" id="pcount" role="status"></p>
+<div id="plist"></div>
+<h2>Pieces with your own price</h2>
+<div id="powned"><p class="small">None yet.</p></div>
+</div>
+<div id="teamView" hidden>
+<h2>Order alert emails</h2>
+<div class="card">
+<p style="margin:0 0 6px">Every new order request is emailed to everyone on this list. Add as many teammates as you like.</p>
+<div class="chips" id="chips"></div>
+<label class="small" for="newEmail">Add emails (separate several with commas or spaces)</label>
+<div class="row" style="margin-top:6px"><div class="grow"><input id="newEmail" type="text" inputmode="email" autocomplete="off" placeholder="name@example.com, teammate@example.com"></div><button type="button" class="btn" id="addEmail">Add</button></div>
+<div class="row" style="margin-top:14px"><button type="button" class="btn primary" id="saveEmails">Save list</button><button type="button" class="btn" id="testEmail">Send test email</button></div>
+<p class="status" id="teamStatus" role="status"></p>
+<p class="small" id="mailSetup"></p>
+</div>
+</div>
+<div id="pricesView" hidden>
+<p class="small" id="updated"></p>
+<h2>Live market</h2>
+<div class="card">
+<div class="stats">
+<div class="stat"><span>Gold spot, per troy ounce</span><b id="xauOz">–</b><span id="xauG"></span></div>
+<div class="stat"><span>Silver spot, per troy ounce</span><b id="xagOz">–</b><span id="xagG"></span></div>
+<div class="stat"><span>Market price to buy 24K, per gram</span><b id="mkt">–</b><span id="mktNote"></span></div>
+</div>
+<div class="row" style="margin-top:12px"><span class="small grow" id="spotNote"></span><button type="button" class="btn small" id="refresh">Refresh live prices</button></div>
+</div>
+<h2>Premium over spot</h2>
+<div class="card">
+<div class="row">
+<div class="grow"><label class="small" for="prem">Gold premium (%)</label><div class="num"><input id="prem" class="pct" type="number" min="0" max="100" step="0.1" inputmode="decimal"><span>%</span></div></div>
+<div class="grow"><label class="small" for="premAg">Silver premium (%)</label><div class="num"><input id="premAg" class="pct" type="number" min="0" max="100" step="0.1" inputmode="decimal"><span>%</span></div></div>
+</div>
+<p class="small" style="margin:10px 0 0">Gold can't be bought at spot. Dealers sell 1 oz gold bars at roughly 1–3% over spot, so the default is 2.5%. Change it to what you actually pay.</p>
+</div>
+<h2>Price per gram</h2>
+<div class="row" style="margin-bottom:8px"><span class="small">Show and enter in</span>
+<div class="seg" id="cur" role="group" aria-label="Currency"><button type="button" data-c="USD" aria-pressed="true">USD $</button><button type="button" data-c="INR" aria-pressed="false">INR ₹</button><button type="button" data-c="GBP" aria-pressed="false">GBP £</button></div></div>
+<table>
+<thead><tr><th>Metal</th><th class="r hide-s">Purity</th><th class="r">Default from market</th><th>Your price (blank = default)</th><th class="r">Price used</th></tr></thead>
+<tbody id="rates"></tbody>
+</table>
+<p class="small">Karat defaults follow the 24K market price by purity (e.g. 14K = 58.5% gold). Silver 925 = silver spot × 92.5% + the silver premium.</p>
+<h2>Currency conversion</h2>
+<div class="card">
+<table>
+<thead><tr><th>1 US dollar in</th><th class="r">Live rate</th><th>Your rate (blank = live)</th></tr></thead>
+<tbody>
+<tr><td>Indian rupees (INR)</td><td class="r" id="liveINR">–</td><td><div class="num"><span>₹</span><input id="fxINR" type="number" min="0" step="0.01" inputmode="decimal"></div></td></tr>
+<tr><td>British pounds (GBP)</td><td class="r" id="liveGBP">–</td><td><div class="num"><span>£</span><input id="fxGBP" type="number" min="0" step="0.0001" inputmode="decimal"></div></td></tr>
+</tbody>
+</table>
+<p class="small" id="fxNote" style="margin:10px 0 0">Customers can switch the catalog between USD, INR and GBP.</p>
+</div>
+<h2>Save</h2>
+<div class="row"><button type="button" class="btn primary" id="save">Save prices</button><button type="button" class="btn" id="reload">Discard changes</button></div>
+<p class="status" id="status" role="status"></p>
+</div>
+<p class="small">Live spot and currency rates refresh automatically through the day. Customers see only the price of each piece, not the spot price or the per-gram rates. Prices are worked out from approximate metal weights, and change with metal karat and product size.</p>
+</div>
+</div>
+</body>
+</html>

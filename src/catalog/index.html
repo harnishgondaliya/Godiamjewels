@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{brand.title}}</title>
+<meta name="description" content="{{brand.lede}}">
+<link rel="preload" href="{{font.display}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{css}}">
+<script defer src="{{js}}"></script>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>{{brand.name}}</h1>
+<p class="lede" id="lede">{{brand.lede}}</p>
+<p class="rates" id="rates" hidden></p>
+<div class="herocta" id="czHero" hidden><button type="button" class="cta czbtn" id="czOpen"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 16V4m0 0l-4.5 4.5M12 4l4.5 4.5M5 15v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="czLabel"></span></button><span class="czintro" id="czIntro"></span></div>
+<div class="catrow"><button type="button" class="catarrow l" id="catl" aria-label="Scroll categories left" hidden><span aria-hidden="true">‹</span></button><div class="cats" role="tablist" aria-label="Category" id="cats"></div><button type="button" class="catarrow r" id="catr" aria-label="Scroll categories right" hidden><span aria-hidden="true">›</span></button></div>
+</div></header>
+
+<div class="bar band"><div class="wrap">
+<div class="metals" id="metals" role="group" aria-label="Metal"></div>
+<div class="seg" id="series" role="group" aria-label="Series">
+<button type="button" data-s="all" aria-pressed="true">All</button>
+{{seriesButtons}}
+</div>
+<div class="seg" id="curr" role="group" aria-label="Currency" hidden>{{currencyButtons}}</div>
+<div class="find"><input id="q" type="search" placeholder="Style number" aria-label="Search by style number" autocomplete="off"><span class="count" id="count"></span></div>
+</div></div>
+
+<main class="band"><div class="wrap">
+<div class="grid" id="grid"></div>
+<p class="empty" id="empty" hidden>Nothing matches that style number or metal.</p>
+</div></main>
+<footer class="band"><div class="wrap"><p>{{brand.copyright}}</p></div></footer>
+
+
+<section class="view" id="view" aria-modal="true" role="dialog" aria-labelledby="vcode">
+<div class="vtop band"><h2 id="vcode"></h2><button class="icon" id="prev" type="button" aria-label="Previous piece">‹</button><button class="icon" id="next" type="button" aria-label="Next piece">›</button><button class="icon" id="close" type="button" aria-label="Close">×</button></div>
+<div class="vbody band">
+<div><div class="stage" id="stage"></div><div class="thumbs" id="thumbs"></div></div>
+<div class="side">
+<h3 id="vlabel">Style number</h3>
+<p class="big" id="vbig"></p>
+<p id="vline"></p>
+<h3 id="vmh">Metal</h3>
+<div class="metals" id="vmetals" role="group" aria-label="Metal for this piece"></div>
+<h3 id="voh" hidden>Size and variant</h3>
+<div class="opts" id="vopts" role="group" aria-label="Size and variant" hidden></div>
+<dl id="vdl"></dl>
+<div id="vwt"></div>
+<div id="vbuy"></div>
+<div class="nav"><button type="button" id="prev2">Previous</button><button type="button" id="next2">Next</button></div>
+</div>
+</div>
+</section>
+
+<button type="button" class="cartbtn" id="cartBtn" aria-label="Open cart" hidden>Cart <b id="cartN">0</b></button>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="drawer" id="cart" hidden><div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="cartH">
+<div class="dtop"><h2 id="cartH">Your cart</h2><button class="icon" id="cartX" type="button" aria-label="Close cart">×</button></div>
+<div class="dbody" id="cartBody"></div></div></div>
+<div class="drawer" id="cz" hidden><div class="dpanel" role="dialog" aria-modal="true" aria-labelledby="czH">
+<div class="dtop"><h2 id="czH">Customize your design</h2><button class="icon" id="czX" type="button" aria-label="Close">×</button></div>
+<div class="dbody" id="czBody"></div></div></div>
+</body>
+</html>

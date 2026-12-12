@@ -1,0 +1,134 @@
+{
+  "id": "godiam",
+  "brand": {
+    "name": "Store Name",
+    "portalName": "Sales portal"
+  },
+  "features": {
+    "weights": true,
+    "prices": true,
+    "currencies": [
+      "USD",
+      "INR",
+      "GBP"
+    ],
+    "cart": true,
+    "orderAlerts": true,
+    "liveMetalPrices": true,
+    "imageProtection": true,
+    "customRequests": true
+  },
+  "pricing": {
+    "karats": [
+      "k10",
+      "k14",
+      "k18",
+      "k22",
+      "k24"
+    ],
+    "smallPieceSurcharge": {
+      "belowUsd": 30,
+      "addUsd": 30
+    },
+    "sellKarats": [
+      "k10",
+      "k14",
+      "k18",
+      "k22"
+    ],
+    "silver": true,
+    "purity": {
+      "k24": 0.999,
+      "k22": 0.916,
+      "k18": 0.75,
+      "k14": 0.585,
+      "k10": 0.417
+    },
+    "silverPurity": 0.925,
+    "defaultPremium": 2.5,
+    "defaultPremiumSilver": 2.5,
+    "weightRatios": {
+      "k10": 0.887,
+      "k18": 1.177,
+      "k22": 1.359,
+      "k24": 1.475,
+      "silver": 0.79
+    }
+  },
+  "orders": {
+    "prefix": "GD",
+    "thankYou": {
+      "message": "We have received your order request. Thank you for choosing us."
+    },
+    "maxPerHourPerVisitor": 8,
+    "ringSizes": {
+      "from": 3,
+      "to": 13,
+      "step": 0.5,
+      "label": "Ring size (US)"
+    }
+  },
+  "custom": {
+    "button": "Customize your design",
+    "intro": "Have a design in mind? Share a photo, sketch or PDF and we will make it for you.",
+    "maxFiles": 5,
+    "maxFileMB": 10
+  },
+  "currencyByCountry": {
+    "default": "USD",
+    "GBP": [
+      "AT",
+      "BE",
+      "BG",
+      "HR",
+      "CY",
+      "CZ",
+      "DK",
+      "EE",
+      "FI",
+      "FR",
+      "DE",
+      "GR",
+      "HU",
+      "IE",
+      "IT",
+      "LV",
+      "LT",
+      "LU",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SK",
+      "SI",
+      "ES",
+      "SE",
+      "GB",
+      "IS",
+      "LI",
+      "NO",
+      "CH",
+      "AD",
+      "AL",
+      "BA",
+      "FO",
+      "GG",
+      "GI",
+      "IM",
+      "JE",
+      "MC",
+      "MD",
+      "ME",
+      "MK",
+      "RS",
+      "SM",
+      "UA",
+      "VA",
+      "XK"
+    ],
+    "INR": [
+      "IN"
+    ]
+  }
+}
